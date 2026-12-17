@@ -12,7 +12,12 @@ public class Analiza {
 
         for (String rijec : rijeci) {
             String mala = rijec.toLowerCase();
-            String obrnuto = new StringBuilder(mala).reverse().toString();
+
+            // Okretanje riječi bez StringBuilder-a
+            String obrnuto = "";
+            for (int i = mala.length() - 1; i >= 0; i--) {
+                obrnuto += mala.charAt(i);
+            }
 
             if (mala.equals(obrnuto)) {
                 palindromi += rijec + " ";
